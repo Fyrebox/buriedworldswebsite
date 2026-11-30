@@ -127,5 +127,8 @@ export const art = [
   ['art/key-art-2560x1440.jpg', 'Key art', '2560×1440 JPEG'],
   ['art/cover-art-2560x1440.png', 'Cover art with logo', '2560×1440 PNG'],
   ['art/wordmark.png', 'Logo / wordmark', '1774×887 PNG, transparent'],
-  ['art/app-icon-1254.png', 'App icon', '1254×1254 PNG']
+  ['art/app-icon-1254.png', 'App icon', '1254×1254 PNG'],
+  ['art/banner-panning-1672x941.png', 'Banner with logo — panning the creek', '1672×941 PNG'],
+  ['art/banner-nugget-1672x941.png', 'Banner with logo — the first nugget', '1672×941 PNG'],
+  ['art/banner-detector-1672x941.png', 'Banner with logo — the detector finds gold', '1672×941 PNG']
 ];

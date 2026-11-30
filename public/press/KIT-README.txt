@@ -28,7 +28,8 @@ FACTS
 CONTENTS
   screenshots/   Ten 1920x1080 JPEGs. Captions are on the web version
                  of this kit at buriedworlds.com/press
-  art/           Key art, cover art, wordmark (transparent), app icon
+  art/           Key art, cover art, wordmark (transparent), app icon,
+                 three 16:9 banners with logo (1672x941)
 
 GETTING THE HISTORY RIGHT
   Hoxne, 1992    Eric Lawes was searching for a hammer lost by his tenant
