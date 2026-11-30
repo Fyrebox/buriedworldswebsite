@@ -26,7 +26,7 @@ export const descriptions = {
     + 'worked by hand: sweep the coil, drive the pickaxe, swirl a pan of river '
     + 'gravel until something bright settles at the bottom. Five expeditions, '
     + 'each drawn from a real place where real treasure was found. Built alone, '
-    + 'over two years, by a developer in regional Victoria who took a gold '
+    + 'over one year, by a developer in regional Victoria who took a gold '
     + 'prospecting course and never quite got over it.',
 
   // The store listing's own text.

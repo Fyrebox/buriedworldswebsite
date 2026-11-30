@@ -538,7 +538,7 @@ export const pages = [
       },
       {
         q: 'Who made it?',
-        a: 'One person, in regional Victoria, Australia, over two years. The studio is Bellare Studios. See the about page.'
+        a: 'One person, in regional Victoria, Australia, over one year. The studio is Bellare Studios. See the about page.'
       }
     ],
     related: [
@@ -554,7 +554,7 @@ export const pages = [
     kind: 'AboutPage',
     kicker: 'Bellare Studios',
     h1: 'About Buried Worlds VR',
-    tagline: 'One person, two years, a gold prospecting course, and five real places where real treasure was found.',
+    tagline: 'One person, one year, a gold prospecting course, and five real places where real treasure was found.',
     title: 'About Buried Worlds VR and Bellare Studios',
     description: 'Buried Worlds VR is made by Cyril Gaillard, working alone in regional Victoria, Australia, as Bellare Studios. How it is built, and how to reach him.',
     hero: {
@@ -567,7 +567,7 @@ export const pages = [
       {
         heading: 'Who made it',
         blocks: [
-          { p: `${product.name} was built alone, over two years, by Cyril Gaillard — a developer in `
+          { p: `${product.name} was built alone, over one year, by Cyril Gaillard — a developer in `
             + 'regional Victoria, Australia, who took a gold prospecting course and never quite got '
             + 'over it. The game came out of that course: the pan’s behaviour, the way a real '
             + 'detector’s target scale refuses to promise gold, the patience the ground '
