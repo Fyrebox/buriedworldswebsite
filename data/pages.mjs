@@ -960,7 +960,7 @@ export const pages = [
     kicker: 'Seniors and first-time players',
     h1: 'A VR game for seniors: calm, seated, and nothing to fight',
     tagline: 'For the parent or grandparent with a new headset and no interest in zombies — what Buried Worlds VR asks of a player, and what it never does.',
-    title: 'VR Games for Seniors: A Calm, Seated Pick | Buried Worlds VR',
+    title: 'Best VR Games for Seniors: A Calm, Seated Pick | Buried Worlds VR',
     description: 'A VR game for seniors and first-time players: Buried Worlds VR plays seated, with no combat, no timers and real history. What to know before starting.',
     hero: {
       src: '/press/screenshots/05-coloma-diggings-2.jpg',
