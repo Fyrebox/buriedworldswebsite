@@ -277,6 +277,19 @@ export function createTrackingRouter({
     error: ''
   }));
 
+  // Must be registered before the /admin/links/:id routes, or ":id" swallows it.
+  router.post('/admin/links/reset-all-clicks', requireCsrf, async (req, res) => {
+    await store.resetAllClicks();
+    return res.redirect(303, '/admin/links?reset=1');
+  });
+
+  // Link ids are numeric. Anything else is not a link: answer 404 instead of letting
+  // a word reach PostgreSQL as NaN (that threw a 500 on 13 Dec 2026).
+  router.param('id', (req, res, next, id) => {
+    if (!/^\d+$/.test(id)) return res.status(404).send('Not found');
+    next();
+  });
+
   router.post('/admin/links', requireCsrf, async (req, res) => {
     try {
       const link = await store.createLink(formValues(req.body));
@@ -349,11 +362,6 @@ export function createTrackingRouter({
     if (!link) return res.status(404).send('Not found');
     await store.setActive(link.id, !link.active);
     return res.redirect(303, `/admin/links/${link.id}`);
-  });
-
-  router.post('/admin/links/reset-all-clicks', requireCsrf, async (req, res) => {
-    await store.resetAllClicks();
-    return res.redirect(303, '/admin/links?reset=1');
   });
 
   router.post('/admin/links/:id/reset-clicks', requireCsrf, async (req, res) => {

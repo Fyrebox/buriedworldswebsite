@@ -368,6 +368,33 @@ test('admin is private, signs in and renders the dashboard without GA', async ()
     });
     assert.match(await resetPage.text(), /Click history reset/);
 
+    // The dashboard's "Reset all clicks" button, through the real route.
+    await app.store.recordClick(seededLink, {
+      clickedAt: new Date().toISOString(),
+      destinationUrl: buildDestination(seededLink),
+      referrerHost: '',
+      deviceCategory: 'desktop',
+      isBot: true,
+      placement: ''
+    });
+    const resetAll = await fetch(`${app.url}/admin/links/reset-all-clicks`, {
+      method: 'POST',
+      redirect: 'manual',
+      headers: { cookie, 'content-type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ _csrf: csrf })
+    });
+    assert.equal(resetAll.status, 303);
+    assert.equal(resetAll.headers.get('location'), '/admin/links?reset=1');
+    const afterAll = await app.store.getLinkStats(seededLink.id, 30);
+    assert.equal(afterAll.humanClicks + afterAll.botClicks, 0);
+    assert.ok(await app.store.getById(seededLink.id));
+    const resetAllPage = await fetch(`${app.url}/admin/links?reset=1`, { headers: { cookie } });
+    assert.match(await resetAllPage.text(), /All click history reset/);
+
+    // A non-numeric id is a 404, never a database error.
+    const bogus = await fetch(`${app.url}/admin/links/not-a-number`, { headers: { cookie } });
+    assert.equal(bogus.status, 404);
+
     const edited = await fetch(`${app.url}/admin/links/${seededLink.id}`, {
       method: 'POST',
       redirect: 'manual',
