@@ -12,6 +12,9 @@ block content
         p Track which posts, ads, emails and website buttons send people onward.
       a.btn.btn--primary(href="/admin/links/new") New campaign link
 
+    if resetNotice
+      p.admin-alert.admin-alert--success(role="status") All click history reset. Every short link and QR code is still active.
+
     .admin-metrics
       .admin-metric
         span.admin-metric__value= totals.clicks7d
@@ -57,6 +60,18 @@ block content
                   .admin-table__actions
                     a.admin-table__action(href=`/admin/links/${link.id}`) View
                     a.admin-table__action(href=`/admin/links/${link.id}#qr-code`) QR
+      form(action="/admin/links/reset-all-clicks" method="post" data-confirm-reset="This permanently deletes every click record and lifetime total for ALL links. The links and QR codes keep working. Reset all clicks?")
+        input(type="hidden" name="_csrf" value=csrf)
+        button.admin-range__reset(type="submit") Reset all clicks
+      script.
+        (function () {
+          var resetForm = document.querySelector('[data-confirm-reset]');
+          if (resetForm) {
+            resetForm.addEventListener('submit', function (event) {
+              if (!window.confirm(resetForm.getAttribute('data-confirm-reset'))) event.preventDefault();
+            });
+          }
+        })();
     else
       .admin-empty
         h2 No links yet

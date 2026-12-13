@@ -44,10 +44,32 @@ function referrerHost(value) {
   }
 }
 
-function classifyRequest(req) {
+// Automated visitors seen on /go/ links (Dec 2026 audit of the HTTP logs): search and
+// SEO crawlers, Meta's indexers, link-preview fetchers, and every fediverse server that
+// builds a preview card when a Mastodon post federates (one fetch per server).
+const BOT_USER_AGENT = new RegExp([
+  'bot', 'crawl', 'spider', 'slurp', 'preview', 'scrap', 'fetch', 'indexer', 'search/',
+  'facebookexternalhit', 'facebookcatalog', 'meta-externalagent', 'meta-webindexer',
+  'whatsapp', 'telegram', 'skype', 'embedly', 'iframely', 'cardyb', 'bluesky',
+  'mastodon', 'pleroma', 'akkoma', 'misskey', 'iceshrimp', 'firefish', 'sharkey', 'calckey',
+  'gotosocial', 'friendica', 'pixelfed', 'lemmy', 'hubzilla', 'snac', 'http\\.rb', 'fedi',
+  'panscient', 'epochal', 'semrush', 'ahrefs', 'mj12', 'dataforseo', 'bytespider', 'petalbot',
+  'gptbot', 'chatgpt-user', 'oai-searchbot', 'claudebot', 'perplexity', 'ccbot',
+  'google-inspectiontool', 'googleother', 'headlesschrome', 'phantomjs', 'lighthouse',
+  'pingdom', 'uptime', 'monitor', 'python-requests', 'python-urllib', 'aiohttp', 'httpx',
+  'curl/', 'wget', 'go-http-client', 'okhttp', 'axios', 'node-fetch', 'undici', 'java/',
+  'libwww', 'scrapy', 'postman'
+].join('|'), 'i');
+
+export function classifyRequest(req) {
   const userAgent = String(req.get('user-agent') ?? '');
   const purpose = `${req.get('purpose') ?? ''} ${req.get('sec-purpose') ?? ''}`;
-  const isBot = /bot|crawler|spider|preview|slurp|facebookexternalhit|discordbot|slackbot|twitterbot|whatsapp/i.test(userAgent)
+  // Every real browser sends Accept-Language on a navigation. Scrapers that borrow a
+  // browser user agent usually don't, so a missing header is a strong automation signal.
+  const acceptLanguage = String(req.get('accept-language') ?? '').trim();
+  const isBot = !userAgent
+    || BOT_USER_AGENT.test(userAgent)
+    || !acceptLanguage
     || /prefetch|prerender/i.test(purpose);
 
   let deviceCategory = 'desktop';
@@ -237,7 +259,8 @@ export function createTrackingRouter({
       disableAnalytics: true,
       links,
       totals,
-      siteUrl
+      siteUrl,
+      resetNotice: req.query.reset === '1'
     });
   });
 
@@ -326,6 +349,11 @@ export function createTrackingRouter({
     if (!link) return res.status(404).send('Not found');
     await store.setActive(link.id, !link.active);
     return res.redirect(303, `/admin/links/${link.id}`);
+  });
+
+  router.post('/admin/links/reset-all-clicks', requireCsrf, async (req, res) => {
+    await store.resetAllClicks();
+    return res.redirect(303, '/admin/links?reset=1');
   });
 
   router.post('/admin/links/:id/reset-clicks', requireCsrf, async (req, res) => {

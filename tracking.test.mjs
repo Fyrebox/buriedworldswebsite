@@ -8,6 +8,7 @@ import { DataType, newDb } from 'pg-mem';
 
 import {
   buildDestination,
+  classifyRequest,
   createTrackingRouter,
   createTrackingStore,
   LinkValidationError,
@@ -174,7 +175,11 @@ test('public campaign route records a human click then redirects with UTMs', asy
   try {
     const response = await fetch(`${app.url}/go/reddit-launch?placement=hero`, {
       redirect: 'manual',
-      headers: { referer: 'https://www.reddit.com/r/buriedworlds/', 'user-agent': 'Mozilla/5.0 Mobile' }
+      headers: {
+        referer: 'https://www.reddit.com/r/buriedworlds/',
+        'user-agent': 'Mozilla/5.0 Mobile',
+        'accept-language': 'en-AU,en;q=0.9'
+      }
     });
     assert.equal(response.status, 302);
     assert.match(response.headers.get('location'), /utm_source=reddit/);
@@ -203,6 +208,53 @@ test('bots are separated and HEAD requests do not count', async () => {
     const stats = await app.store.getLinkStats(storedLink.id, 30);
     assert.equal(stats.humanClicks, 0);
     assert.equal(stats.botClicks, 1);
+  } finally {
+    await app.stop();
+  }
+});
+
+test('preview fetchers, fediverse servers, scripts and header-less scrapers count as bots', () => {
+  const request = (headers) => ({ get: (name) => headers[name.toLowerCase()] });
+  const browser = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1';
+  const lang = { 'accept-language': 'en-US,en;q=0.9' };
+  assert.equal(classifyRequest(request({ 'user-agent': browser, ...lang })).isBot, false);
+  assert.equal(classifyRequest(request({ 'user-agent': `${browser} Instagram 350.0`, ...lang })).isBot, false);
+  for (const userAgent of [
+    'http.rb/5.1.1 (Mastodon/4.3.2; +https://mastodon.social/)',
+    'Iceshrimp/2023.12.8-dev (https://social.example)',
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36 (compatible; meta-webindexer/1.1)',
+    'meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)',
+    'RiverBot/1.0 (+https://river.ai/bot)',
+    'panscient.com',
+    'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 (compatible; Epochal-Search/1.0)',
+    'python-requests/2.32.3',
+    'curl/8.7.1'
+  ]) {
+    assert.equal(classifyRequest(request({ 'user-agent': userAgent, ...lang })).isBot, true, userAgent);
+  }
+  // A browser user agent without Accept-Language is a scraper borrowing a disguise.
+  assert.equal(classifyRequest(request({ 'user-agent': browser })).isBot, true);
+  assert.equal(classifyRequest(request({ ...lang })).isBot, true);
+  assert.equal(classifyRequest(request({ 'user-agent': browser, ...lang, 'sec-purpose': 'prefetch' })).isBot, true);
+});
+
+test('reset all clicks empties every link but keeps the links', async () => {
+  const app = await startServer();
+  try {
+    const link = await app.store.getBySlug('reddit-launch');
+    await app.store.recordClick(link, {
+      clickedAt: new Date().toISOString(),
+      destinationUrl: buildDestination(link),
+      referrerHost: '',
+      deviceCategory: 'mobile',
+      isBot: true,
+      placement: ''
+    });
+    assert.equal((await app.store.getLinkStats(link.id, 30)).botClicks, 1);
+    assert.equal(await app.store.resetAllClicks(), true);
+    const after = await app.store.getLinkStats(link.id, 30);
+    assert.equal(after.humanClicks + after.botClicks, 0);
+    assert.ok(await app.store.getBySlug('reddit-launch'));
   } finally {
     await app.stop();
   }
@@ -247,6 +299,7 @@ test('admin is private, signs in and renders the dashboard without GA', async ()
     assert.equal(dashboard.status, 200);
     const html = await dashboard.text();
     assert.match(html, /Campaign links/);
+    assert.match(html, /action="\/admin\/links\/reset-all-clicks"/);
     assert.doesNotMatch(html, /googletagmanager/);
 
     const seededLink = await app.store.getBySlug('reddit-launch');

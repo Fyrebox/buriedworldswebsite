@@ -314,6 +314,22 @@ export async function createTrackingStore({
     }
   }
 
+  async function resetAllClicks() {
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query('DELETE FROM campaign_clicks');
+      await client.query('DELETE FROM campaign_click_totals');
+      await client.query('COMMIT');
+      return true;
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
   async function listLinks() {
     const result = await pool.query(`
       WITH click_stats AS (
@@ -425,6 +441,7 @@ export async function createTrackingStore({
     setActive,
     recordClick,
     resetClicks,
+    resetAllClicks,
     listLinks,
     getLinkStats,
     exportClicks,
