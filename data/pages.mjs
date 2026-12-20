@@ -27,16 +27,17 @@ import { product } from './content.mjs';
 
 const SITES = [
   { href: '/destinations/ballarat', label: 'Ballarat, Australia', note: 'Pan and puddle. Open from the start.' },
-  { href: '/destinations/coloma', label: 'Coloma, California', note: 'Sluice and blast. Unlocks at 1,000.' },
-  { href: '/destinations/carcassonne', label: 'Carcassonne, France', note: 'Fish the wells. Unlocks at 5,000.' },
-  { href: '/destinations/hoxne', label: 'Hoxne, Suffolk', note: 'Brush the block. Unlocks at 8,000.' },
-  { href: '/destinations/bolonia', label: 'Bolonia, Spain', note: 'Scoop the sand. Unlocks at 12,500.' }
+  { href: '/destinations/coloma', label: 'Coloma, California', note: 'Sluice and blast. Opens with the Ballarat badge.' },
+  { href: '/destinations/carcassonne', label: 'Carcassonne, France', note: 'Fish the wells. Opens with the Coloma badge.' },
+  { href: '/destinations/hoxne', label: 'Hoxne, Suffolk', note: 'Brush the block. Opens with the Carcassonne badge.' },
+  { href: '/destinations/bolonia', label: 'Bolonia, Spain', note: 'Scoop the sand. Opens with the Hoxne badge.' }
 ];
 
 export const pages = [
   // ---------------------------------------------------------------- Tier 1
   {
     slug: 'vr-metal-detecting-game',
+    lastModified: '2026-12-20',
     kind: 'WebPage',
     kicker: 'Meta Quest 2, 3, 3S and Pro',
     h1: 'A VR metal detecting game built around the signal',
@@ -71,7 +72,7 @@ export const pages = [
             { name: 'Recover', body: 'Strike with the pickaxe until the find surfaces and rises to eye level. Each place changes this step — a pan, a sluice, a magnet, a brush, a sand scoop.' },
             { name: 'Stow', body: 'Bring the find to your chest. That gesture is what banks it, and the lifetime tally only ever goes up.' },
             { name: 'Spend', body: 'Open the marketplace from your wrist anywhere in the world and buy the tools, permits and consumables that open the next kind of ground.' },
-            { name: 'Travel', body: 'Lifetime recovered value unlocks the next destination. Locked cards on the travel screen show how close you are.' }
+            { name: 'Travel', body: 'Complete a destination’s Field Guide to earn its badge, and the next destination opens.' }
           ] }
         ]
       },
@@ -108,7 +109,7 @@ export const pages = [
 
   {
     slug: 'gold-panning-vr',
-    lastModified: '2026-10-23',
+    lastModified: '2026-12-20',
     kind: 'WebPage',
     kicker: 'Ballarat and Coloma',
     h1: 'Gold panning in VR: the pan, the sluice and the puddling machine',
@@ -132,8 +133,7 @@ export const pages = [
           { p: 'The mound washes down and, if there is anything in it, a nugget settles out. '
             + 'Swirl too fast and the gold goes with the gravel — a warning colour on the ring and '
             + 'a buzz in your hand, never a hard stop. Panning is repeatable forever, which is why '
-            + 'Ballarat is the place a stuck prospector comes back to, and why it is the one '
-            + 'destination that can fund the whole map on its own.' }
+            + 'Ballarat is the place a stuck prospector comes back to.' }
         ]
       },
       {
@@ -362,6 +362,7 @@ export const pages = [
   // ---------------------------------------------------------------- Tier 2
   {
     slug: 'how-to-play',
+    lastModified: '2026-12-20',
     kind: 'WebPage',
     kicker: 'Guide',
     h1: 'How Buried Worlds VR works',
@@ -384,7 +385,7 @@ export const pages = [
             { name: 'Recover', body: 'Usually: strike with the pickaxe until the find surfaces and rises to eye level. Each world changes this — panning and a machine at Ballarat, a sluice at Coloma, a fishing magnet at Carcassonne, a cleaning brush at Hoxne, a hand scoop at Bolonia.' },
             { name: 'Stow', body: 'Bring the find to your chest. That is what banks it. Selling moves value into cash later, but your lifetime tally only ever goes up.' },
             { name: 'Spend', body: 'The marketplace opens from your wrist anywhere. Buy the tools, permits and consumables that open the next kind of ground.' },
-            { name: 'Travel', body: 'Lifetime recovered value unlocks the next destination. Locked cards on the travel screen show a progress bar toward their threshold.' }
+            { name: 'Travel', body: 'Complete a destination’s Field Guide to earn its badge, and the next destination opens.' }
           ] },
           { p: 'On top of the cycle, each world carries one authored expedition: a clue, some '
             + 'promising ground, a few key finds, a physical task done with your hands, a world '
@@ -397,8 +398,8 @@ export const pages = [
           { p: 'The hub is the only route between worlds and where every session begins. Three '
             + 'save slots, each showing its own name and lifetime value — or New Prospector if '
             + 'empty. Then a grid of destination cards with artwork and, where relevant, a '
-            + 'Traditional Country acknowledgement. Locked cards carry a progress bar. From 250 '
-            + 'lifetime value onward an Achievements card sits beside them and opens a completion '
+            + 'Traditional Country acknowledgement. An Achievements card sits beside them from '
+            + 'the start and opens a completion '
             + 'screen: one row per world, showing how much of that world’s buried value this '
             + 'profile has recovered.' }
         ]
@@ -407,17 +408,17 @@ export const pages = [
         heading: 'Unlock order',
         blocks: [
           { table: {
-            head: ['Order', 'Destination', 'Lifetime value needed'],
+            head: ['Order', 'Destination', 'Opens with'],
             rows: [
               ['1', 'Ballarat', 'Open from the start'],
-              ['2', 'Coloma', '1,000'],
-              ['3', 'Carcassonne', '5,000'],
-              ['4', 'Hoxne', '8,000'],
-              ['5', 'Bolonia', '12,500']
+              ['2', 'Coloma', 'Ballarat Prospector badge'],
+              ['3', 'Carcassonne', 'Coloma Claim Holder badge'],
+              ['4', 'Hoxne', 'Carcassonne Relic Hunter badge'],
+              ['5', 'Bolonia', 'Hoxne Hoard Explorer badge']
             ]
           } },
-          { p: 'Ballarat alone holds around 12,900 in buried value, and its river panning is '
-            + 'repeatable forever — so it can fund the entire map by itself, given time. Nothing '
+          { p: 'Each badge is earned by completing every milestone in that destination’s Field '
+            + 'Guide. Recovered value buys tools at the marketplace; it does not open destinations. Nothing '
             + 'forces you onward before you want to go.' }
         ]
       },
@@ -458,7 +459,7 @@ export const pages = [
 
   {
     slug: 'faq',
-    lastModified: '2026-11-25',
+    lastModified: '2026-12-20',
     kind: 'FAQPage',
     kicker: 'Before you buy',
     h1: 'Questions about Buried Worlds VR',
@@ -510,7 +511,7 @@ export const pages = [
       },
       {
         q: 'How many save slots are there?',
-        a: 'Three. Each is its own prospector with its own lifetime value and unlocks, and they are chosen from the travel hub at the start of a session.'
+        a: 'Three. Each is its own prospector with its own finds, badges and unlocks, and they are chosen from the travel hub at the start of a session.'
       },
       {
         q: 'How long is it?',
@@ -724,7 +725,7 @@ export const pages = [
   // sourced, each source linked on the page.
   {
     slug: 'magnet-fishing-vr',
-    lastModified: '2026-11-25',
+    lastModified: '2026-12-20',
     kind: 'WebPage',
     kicker: 'Carcassonne, France',
     h1: 'Magnet fishing in VR: the medieval wells of Carcassonne',
@@ -797,8 +798,8 @@ export const pages = [
       {
         heading: 'Getting to Carcassonne',
         blocks: [
-          { p: 'Carcassonne is the third destination. It opens once your lifetime finds reach 5,000, '
-            + 'earned at Ballarat and Coloma, and it is the richest place in the game: about 1,900 '
+          { p: 'Carcassonne is the third destination. It opens once you earn the Coloma Claim Holder '
+            + 'badge, and it is the richest place in the game: about 1,900 '
             + 'buried items worth around 29,700. The city is laid out on the real wall circuit of '
             + 'the medieval Cité, with a ruined chapel inside it and a citadel at its heart.' },
           { links: SITES }

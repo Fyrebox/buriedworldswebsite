@@ -23,7 +23,7 @@
 export const destinations = [
   {
     slug: 'ballarat',
-    lastModified: '2026-10-23',
+    lastModified: '2026-12-20',
     order: 1,
     name: 'Ballarat',
     country: 'Australia',
@@ -99,8 +99,7 @@ export const destinations = [
       {
         name: 'Free prospecting',
         body: 'Around two thousand buried items are scattered across the diggings, worth '
-          + 'roughly 12,900 in all. Ballarat is the one destination that can fund the whole '
-          + 'map on its own, given enough time with the detector.'
+          + 'roughly 12,900 in all.'
       }
     ],
     history:
@@ -133,16 +132,17 @@ export const destinations = [
 
   {
     slug: 'coloma',
+    lastModified: '2026-12-20',
     order: 2,
     name: 'Coloma',
     country: 'United States',
     region: 'California, USA',
     verb: 'Sluice and blast',
-    unlock: 1000,
+    unlock: 'With the Ballarat Prospector badge',
     tagline: 'The 1849 rush beside the American River, where money starts buying ground.',
     title: 'Coloma — claims, dynamite and a sluice, 1849 | Buried Worlds VR',
     description:
-      'Coloma in Buried Worlds VR is the 1849 California gold rush: buy a claim, blast it with dynamite, and run a sluice box in the American River. Unlocks at 1,000.',
+      'Coloma in Buried Worlds VR is the 1849 California gold rush: buy a claim, blast it with dynamite, and run a sluice box in the American River. Follows Ballarat.',
     hero: {
       src: '/press/screenshots/04-coloma-camp-2.jpg',
       alt: 'The gold-rush town at Coloma: a red timber store, a covered wagon and the church beyond, under a wide blue sky.',
@@ -223,16 +223,17 @@ export const destinations = [
 
   {
     slug: 'carcassonne',
+    lastModified: '2026-12-20',
     order: 3,
     name: 'Carcassonne',
     country: 'France',
     region: 'Occitania, France',
     verb: 'Fish the wells',
-    unlock: 5000,
+    unlock: 'With the Coloma Claim Holder badge',
     tagline: 'A walled medieval city, seven wells, and a magnet on a rope.',
     title: 'Carcassonne — magnet fishing medieval wells | Buried Worlds VR',
     description:
-      'Carcassonne in Buried Worlds VR: lower a fishing magnet into the wells of a walled medieval city and restore seven plaques to the chapel. Unlocks at 5,000.',
+      'Carcassonne in Buried Worlds VR: lower a fishing magnet into the wells of a walled medieval city and restore seven plaques to the chapel. Follows Coloma.',
     hero: {
       src: '/press/screenshots/06-carcassonne-citadel-2.jpg',
       alt: 'A cow and a flock of geese on the green below the towered walls of Carcassonne.',
@@ -317,6 +318,7 @@ export const destinations = [
 
   {
     slug: 'hoxne',
+    lastModified: '2026-12-20',
     order: 4,
     name: 'Hoxne',
     country: 'England',
@@ -326,7 +328,7 @@ export const destinations = [
       + 'unearthed in a Suffolk field in 1992. Hoxne is the destination in Buried Worlds VR that '
       + 'retells that find, from the lost hammer to the block of soil you brush clean.',
     verb: 'Brush the block',
-    unlock: 8000,
+    unlock: 'With the Carcassonne Relic Hunter badge',
     tagline: 'A lost hammer, a quiet field, and the largest Roman hoard ever found in Britain.',
     title: 'Hoxne Hoard, Suffolk: the Roman hoard in VR | Buried Worlds VR',
     description:
@@ -426,16 +428,17 @@ export const destinations = [
 
   {
     slug: 'bolonia',
+    lastModified: '2026-12-20',
     order: 5,
     name: 'Bolonia',
     country: 'Spain',
     region: 'Andalusia, Spain',
     verb: 'Scoop the sand',
-    unlock: 12500,
+    unlock: 'With the Hoxne Hoard Explorer badge',
     tagline: 'A Roman beach on the Atlantic, a tide that turns exactly once, and no pickaxe at all.',
     title: 'Bolonia — a Roman beach and a turning tide | Buried Worlds VR',
     description:
-      'Bolonia in Buried Worlds VR, the beach below Baelo Claudia: rebuild an amphora to turn the tide, follow a crab to a coffer, raise columns. Unlocks at 12,500.',
+      'Bolonia in Buried Worlds VR, the beach below Baelo Claudia: rebuild an amphora to turn the tide, follow a crab to a coffer, raise columns. Follows Hoxne.',
     hero: {
       src: '/press/screenshots/08-bolonia-ruins-2.jpg',
       alt: 'The Roman colonnade of Baelo Claudia at Bolonia, pale columns on the sand below grey cliffs, one capital glowing blue.',

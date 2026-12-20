@@ -30,17 +30,17 @@ const ui = {
 // The destination pages exist in English only, and say so.
 const SITES = [
   { href: '/destinations/ballarat', label: 'Ballarat, Australie', note: 'Batée et machine à puddler. Ouvert dès le départ. (en anglais)' },
-  { href: '/destinations/coloma', label: 'Coloma, Californie', note: 'Sluice et dynamite. Débloqué à 1 000. (en anglais)' },
-  { href: '/destinations/carcassonne', label: 'Carcassonne, France', note: 'Pêche à l’aimant dans les puits. Débloqué à 5 000. (en anglais)' },
-  { href: '/destinations/hoxne', label: 'Hoxne, Suffolk', note: 'Le bloc de terre au pinceau. Débloqué à 8 000. (en anglais)' },
-  { href: '/destinations/bolonia', label: 'Bolonia, Espagne', note: 'La plage au tamis. Débloqué à 12 500. (en anglais)' }
+  { href: '/destinations/coloma', label: 'Coloma, Californie', note: 'Sluice et dynamite. Ouvert avec le badge de Ballarat. (en anglais)' },
+  { href: '/destinations/carcassonne', label: 'Carcassonne, France', note: 'Pêche à l’aimant dans les puits. Ouvert avec le badge de Coloma. (en anglais)' },
+  { href: '/destinations/hoxne', label: 'Hoxne, Suffolk', note: 'Le bloc de terre au pinceau. Ouvert avec le badge de Carcassonne. (en anglais)' },
+  { href: '/destinations/bolonia', label: 'Bolonia, Espagne', note: 'La plage au tamis. Ouvert avec le badge de Hoxne. (en anglais)' }
 ];
 
 export const frenchPages = [
   {
     path: '/fr',
     alternate: '/',
-    lastModified: '2026-11-25',
+    lastModified: '2026-12-20',
     kind: 'WebPage',
     ui,
     kicker: 'Meta Quest 2, 3, 3S et Pro · en français',
@@ -132,7 +132,7 @@ export const frenchPages = [
   {
     path: '/fr/jeu-vr-detecteur-de-metaux',
     alternate: '/vr-metal-detecting-game',
-    lastModified: '2026-11-25',
+    lastModified: '2026-12-20',
     kind: 'WebPage',
     ui,
     kicker: 'Meta Quest 2, 3, 3S et Pro',
@@ -168,7 +168,7 @@ export const frenchPages = [
             { name: 'Déterrer', body: 'Frappez à la pioche jusqu’à ce que l’objet remonte à hauteur des yeux. Chaque lieu change cette étape : batée, sluice, aimant, pinceau ou pelle à sable.' },
             { name: 'Ranger', body: 'Ramenez la trouvaille contre votre poitrine. Ce geste l’encaisse, et le total cumulé ne fait que monter.' },
             { name: 'Dépenser', body: 'Ouvrez le marché depuis votre poignet, où que vous soyez, et achetez les outils, permis et consommables qui ouvrent de nouveaux terrains.' },
-            { name: 'Voyager', body: 'La valeur totale récupérée débloque la destination suivante. Les cartes verrouillées de l’écran de voyage indiquent ce qu’il vous reste à trouver.' }
+            { name: 'Voyager', body: 'Terminez le guide d’une destination pour obtenir son badge : la destination suivante s’ouvre.' }
           ] }
         ]
       },
@@ -203,7 +203,7 @@ export const frenchPages = [
   {
     path: '/fr/orpaillage-vr',
     alternate: '/gold-panning-vr',
-    lastModified: '2026-11-25',
+    lastModified: '2026-12-20',
     kind: 'WebPage',
     ui,
     kicker: 'Ballarat et Coloma',

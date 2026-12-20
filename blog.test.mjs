@@ -184,7 +184,7 @@ test('sitemap dates describe editorial changes rather than the request date', as
   const entries = await sitemapEntries({ siteUrl });
   assert.equal(entries.find((entry) => entry.loc === `${siteUrl}/`).lastmod, '2026-11-25');
   assert.equal(entries.find((entry) => entry.loc === `${siteUrl}/updates`).lastmod, '2026-10-23');
-  assert.equal(entries.find((entry) => entry.loc === `${siteUrl}/destinations/coloma`).lastmod, '2026-09-15');
+  assert.equal(entries.find((entry) => entry.loc === `${siteUrl}/destinations/coloma`).lastmod, '2026-12-20');
 });
 
 test('the launch article is public, indexable, and discoverable through the blog, feed and sitemap', async () => {
