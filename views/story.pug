@@ -1,0 +1,142 @@
+//- /story — "In My Father's Footsteps", the journal that runs through the game.
+//-
+//- Three parts: a short introduction a search result can land on, the
+//- interactive book (public/js/story.js, public/css/story.css), and the whole
+//- text written out underneath, so the story is readable without JavaScript
+//- and indexable without running the player. The ending stays folded in both.
+extends layout
+
+include partials/footer
+
+block content
+  main#content.story(data-screen-label="Story")
+    .destination.story__intro
+      .destination__inner
+        nav.destination__crumbs(aria-label="Breadcrumb")
+          a(href="/") Buried Worlds VR
+          span.destination__crumb-sep(aria-hidden="true") ›
+          span(aria-current="page") The story
+
+        header.destination__head
+          span.destination__kicker The story of Buried Worlds VR · #{pages.length} voiced pages
+          h1.h1= story.title
+          p.serif-italic.destination__tagline A son, his late father’s journal, and five places Dad never finished searching.
+          each paragraph in story.synopsis
+            p.destination__lead= paragraph
+
+    //- The book. tabindex -1 lets a click inside it take keyboard focus, so the
+    //- arrow keys turn its pages without the book claiming them for the whole
+    //- page (story.js).
+    section#journal.fj(tabindex="-1" aria-label="Interactive journal")
+      svg(aria-hidden="true" width="0" height="0" style="position:absolute")
+        defs
+          filter#fj-paper-edge(filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100" color-interpolation-filters="sRGB")
+            feComponentTransfer
+              feFuncA(type="linear" slope="1.65" intercept="-.49")
+          filter#fj-rough
+            feTurbulence(type="fractalNoise" baseFrequency=".53" numOctaves="3" stitchTiles="stitch")
+          symbol#fj-compass(viewBox="0 0 100 100")
+            g(fill="none" stroke="currentColor")
+              circle(cx="50" cy="50" r="38" stroke-width="2")
+              circle(cx="50" cy="50" r="32")
+              circle(cx="50" cy="50" r="41" stroke-dasharray="1 4.36" stroke-width="4")
+            path(fill="currentColor" d="M50 0L57 43L100 50L57 57L50 100L43 57L0 50L43 43Z")
+            path(d="M50 15V50H85L55 45Z M50 85V50H15L45 55Z" fill="#935630")
+            g(fill="none" stroke-width="2" stroke="currentColor")
+              path(d="M42 46L29 29L46 42 M54 42L71 29L58 46 M58 54L71 71L54 58 M46 58L29 71L42 54")
+          symbol#fj-vol(viewBox="0 0 24 24")
+            path(d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14")
+          symbol#fj-off(viewBox="0 0 24 24")
+            path(d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6l-6 6")
+          symbol#fj-mic(viewBox="0 0 24 24")
+            rect(x="9" y="2" width="6" height="13" rx="3")
+            path(d="M5 10a7 7 0 0014 0M12 17v5m-4 0h8")
+          symbol#fj-back(viewBox="0 0 24 24")
+            path(d="M21 12H3m8-8l-8 8 8 8")
+          symbol#fj-loop(viewBox="0 0 24 24")
+            path(d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .7 6")
+          symbol#fj-glass(viewBox="0 0 24 24")
+            circle(cx="10" cy="10" r="6.5")
+            path(d="M15 15l6 6M10 7v6M7 10h6")
+          symbol#fj-play(viewBox="0 0 24 24")
+            path(stroke="none" fill="currentColor" d="M6 3v18l15-9Z")
+          symbol#fj-pause(viewBox="0 0 24 24")
+            path(fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z")
+          symbol#fj-page(viewBox="0 0 24 24")
+            path(d="M2 4q5-2 10 1q5-3 10-1v15q-5-2-10 1q-5-3-10-1ZM12 5v15")
+      #field
+      .fj-main
+        .fj-header
+          .logo
+            svg(aria-hidden="true")
+              use(href="#fj-compass")
+            div Buried Worlds
+              small Expedition journal
+          .settings
+            button#index(type="button" aria-haspopup="dialog")
+            button#sfx(type="button")
+            button#voice(type="button" title="Narration by the game’s voice cast")
+        nav.fj-nav(aria-label="Chapters")
+        .binding
+          .book#stage(aria-live="polite")
+            noscript
+              .fj__fallback
+                p The journal needs JavaScript to turn its pages and play its voices.
+                p
+                  a(href="#read") Every page is written out below.
+          .seam
+          .ribbon
+        .controls
+          button#run(type="button")
+          button#replay(type="button" aria-label="Replay this page" title="Replay this page")
+          #track
+          span#count
+          button#prev(type="button" aria-label="Previous page" title="Previous page")
+          button#next(type="button")
+        .hint
+          span#status Use the arrow keys to turn the pages
+          span Space to play or pause
+      dialog#modal.fj-dialog
+        #panel
+        button#close(type="button" aria-label="Close") ×
+
+    .destination.story__text
+      .destination__inner
+        section.destination__section#read
+          h2.legal__h Read the journal
+          p The whole story as it appears in the game, page by page. Each destination opens with Dad’s entry and closes with his son’s.
+          - var opening = pages.filter((p) => p.n <= story.endingFrom)
+          - var ending = pages.filter((p) => p.n > story.endingFrom)
+          mixin entry(p)
+            article.story__entry(id=`text-${p.n}`)
+              p.story__meta
+                | Page #{String(p.n).padStart(2, '0')} · #{p.chapter}
+                if speakers[p.voice]
+                  |  · #{speakers[p.voice]}
+              h3.story__title= p.title
+              each line in p.text
+                p= line
+              if p.voice === 'Thurlow'
+                p.story__sign J. Thurlow
+              p.story__caption= p.caption
+          each p in opening
+            +entry(p)
+          details.story__ending
+            summary The ending · pages #{ending[0].n}–#{ending[ending.length - 1].n} · contains the end of the story
+            each p in ending
+              +entry(p)
+
+        .destination__cta
+          a.btn.btn--primary(href=links.metaQuestStoreCta + '?placement=story' target="_blank" rel="noopener noreferrer" data-cta="story") Try it free on Meta Quest
+          a.btn.btn--secondary(href="/#destinations") The five destinations
+          a.btn.btn--secondary(href="/how-to-play") How the game works
+          p.hero__meta
+            | #{product.priceLine} on the #{product.store}
+            span.hero__meta-dot ·
+            | #{product.devices}
+
+  +footer(links)
+
+  //- "<" is escaped so no line of the story can close the script element early.
+  script#story-data(type="application/json")!= JSON.stringify(player).replace(/</g, '\\u003c')
+  script(src=storyScript defer)

@@ -557,6 +557,29 @@ load is ~1 MB, and the 14 MB file is not among it.
 **Note:** `public/video/` puts 16 MB of binaries in git. Fine at this size; if more
 trailers arrive, move them to object storage rather than growing the repo.
 
+## The story — /story
+
+"In My Father's Footsteps" is the illustrated, voiced journal that runs through
+the game. `/story` plays it in the browser (`public/js/story.js`,
+`public/css/story.css`) and writes every page out underneath, so it reads
+without JavaScript and indexes without running the player. The last four pages
+are the ending: the book asks before turning to them and the transcript keeps
+them in a `<details>`.
+
+- **Words** live in `data/story.mjs` and match the game's English Travel string
+  table (`footsteps.*`). Change the game first.
+- **Assets** come from the game: `node tools/make-story-assets.mjs` rebuilds
+  `public/story/` from the mastered voices, the destination shots, the
+  storyboard art in `output/footsteps/` and the in-game book renders in
+  `~/Documents/BuriedWorlds/Logs/Footsteps`. Bump the `-1` suffix in both the
+  script and `data/story.mjs` for a re-render (see Static assets).
+- **The switch** is `showStory` in `data/story.mjs`. Off: `/story` answers with
+  `noindex`, is missing from the sitemap and linked from nowhere, so it can be
+  reviewed on the live site. On: the homepage gains a story section after the
+  hero, each destination page shows its arrival page with the voice, and
+  `/story` joins the sitemap. Turn it on with the store build that carries the
+  story, and set `story.lastModified` to that day.
+
 ## Destination pages
 
 Each homepage card links to `/destinations/:slug`. The copy lives in

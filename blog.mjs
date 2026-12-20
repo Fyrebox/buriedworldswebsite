@@ -15,6 +15,7 @@ import { destinations } from './data/destinations.mjs';
 import { pages as guidePages } from './data/pages.mjs';
 import { frenchPages } from './data/pages-fr.mjs';
 import { siteContentUpdated } from './data/content.mjs';
+import { showStory, story } from './data/story.mjs';
 
 const PAGE_SIZE = 12;
 
@@ -108,6 +109,8 @@ export async function sitemapEntries({ siteUrl, store }) {
     ...destinations.map((d) => ({ loc: `${siteUrl}/destinations/${d.slug}`, lastmod: d.lastModified ?? '2026-09-15', changefreq: 'monthly', priority: '0.8' })),
     ...guidePages.map((p) => ({ loc: `${siteUrl}/${p.slug}`, lastmod: p.lastModified ?? '2026-09-15', changefreq: p.slug === 'updates' ? 'weekly' : 'monthly', priority: p.slug === 'vr-metal-detecting-game' ? '0.8' : '0.7' })),
     ...frenchPages.map((p) => ({ loc: `${siteUrl}${p.path}`, lastmod: p.lastModified, changefreq: 'monthly', priority: '0.6' })),
+    // The journal joins the sitemap the day it goes public (data/story.mjs).
+    ...(showStory ? [{ loc: `${siteUrl}${story.path}`, lastmod: story.lastModified, changefreq: 'monthly', priority: '0.8' }] : []),
     { loc: `${siteUrl}/blog`, lastmod: journalUpdated, changefreq: 'weekly', priority: '0.7' },
     { loc: `${siteUrl}/press`, lastmod: siteContentUpdated, changefreq: 'monthly', priority: '0.6' },
     { loc: `${siteUrl}/privacy`, changefreq: 'yearly', priority: '0.3' },

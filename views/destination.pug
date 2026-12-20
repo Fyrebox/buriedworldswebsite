@@ -62,6 +62,28 @@ block content
         each paragraph in d.atmosphere
           p= paragraph
 
+      //- The journal page that opens this destination in the game: Dad's entry
+      //- (Thurlow's letter, at Hoxne) with the voice that reads it. Arrival
+      //- pages only, so the page never gives away how a destination ends.
+      - var arrival = showStory && arrivalFor ? arrivalFor(d.slug) : null
+      if arrival
+        section.destination__section.journal-entry
+          h2.legal__h From the journal
+          figure.journal-entry__figure
+            img(src=arrival.still.src srcset=arrival.still.srcset sizes="(max-width: 900px) 92vw, 860px" width=arrival.still.width height=arrival.still.height alt=arrival.still.alt loading="lazy" decoding="async")
+          blockquote.journal-entry__quote
+            p.journal-entry__title= arrival.page.title
+            each line in arrival.page.text
+              p= line
+            footer
+              if arrival.page.voice === 'Thurlow'
+                | — J. Thurlow, in a letter from Suffolk
+              else
+                | — Dad’s journal, on arriving in #{d.name}
+          .journal-entry__listen
+            audio(controls preload="none" src=arrival.page.audio aria-label=`Listen to “${arrival.page.title}”`)
+            a.journal-entry__link(href=`${story.path}#page-${arrival.page.n}`) Read the whole journal →
+
       section.destination__section
         h2.legal__h The expedition: #{d.story.name}
         p= d.story.intro

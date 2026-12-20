@@ -43,6 +43,8 @@ import { createBlogStore, readingMinutes } from './blog-store.mjs';
 import { createMailer } from './mailer.mjs';
 import { createSesEventsRouter } from './ses-events.mjs';
 import { createPlaytestRouter, createPlaytestStore } from './playtest.mjs';
+import { createStoryRouter, showStory } from './story.mjs';
+import { arrivalFor, stills as storyStills, story } from './data/story.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -69,6 +71,13 @@ app.locals.product = product;
 app.locals.links = links;
 app.locals.trailer = trailer;
 app.locals.wordmark = wordmark;
+// The journal at /story and everything that points to it: the homepage section
+// and each destination's arrival page. All of it waits on showStory
+// (data/story.mjs), which goes on with the store build that carries the story.
+app.locals.showStory = showStory;
+app.locals.story = story;
+app.locals.storyStills = storyStills;
+app.locals.arrivalFor = arrivalFor;
 // Meta Pixel id, or nothing. See views/layout.pug for where it renders.
 app.locals.metaPixelId = (process.env.META_PIXEL_ID ?? '').replace(/\D/g, '');
 app.locals.metaDomainVerification = (process.env.META_DOMAIN_VERIFICATION ?? '').replace(/[^A-Za-z0-9]/g, '');
@@ -222,6 +231,9 @@ app.get('/', async (req, res) => {
     jsonLd: gameJsonLd
   });
 });
+
+// The story's journal, readable and playable in the browser (story.mjs).
+app.use(createStoryRouter({ siteUrl, product, publicDir }));
 
 // One page per destination, linked from the homepage cards (destinations.mjs).
 app.use(createDestinationsRouter({ siteUrl, product }));

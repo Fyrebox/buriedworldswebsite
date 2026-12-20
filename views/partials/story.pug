@@ -1,0 +1,33 @@
+//- The story, on the homepage: the first spread of Dad's journal as it appears
+//- in the game, and the line that starts the whole expedition. Sits straight
+//- after the hero so the reason to go is told before the how (the loop).
+//- Shown only once showStory is on (data/story.mjs).
+mixin storyTeaser(story, still)
+  section#story.story-teaser(data-screen-label="The story")
+    .story-teaser__inner
+      .story-teaser__art
+        a(href=story.path tabindex="-1" aria-hidden="true")
+          img(
+            src=still.src
+            srcset=still.srcset
+            sizes="(max-width: 900px) 92vw, 620px"
+            width=still.width
+            height=still.height
+            alt=still.alt
+            loading="lazy"
+            decoding="async"
+          )
+      .story-teaser__copy
+        .ornament
+          span.rule
+          span.diamond
+          span.rule
+        h2.h2= story.title
+        p.serif-italic A son, his late father’s journal, and five places Dad never finished searching.
+        blockquote.story-teaser__quote
+          p There are still a few things out there I never managed to find. Perhaps you’ll have better luck.
+          footer — Dad, inside the cover of his field journal
+        p.story-teaser__body= story.synopsis[1]
+        .story-teaser__cta
+          a.btn.btn--primary(href=story.path) Open Dad’s journal
+          span.story-teaser__note Fully voiced · about four minutes
